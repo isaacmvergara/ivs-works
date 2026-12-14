@@ -726,3 +726,37 @@ h3, h4 { text-transform: none; letter-spacing: -0.01em; }
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Mobile: no horizontal scroll
+   The ambient glows are absolutely positioned against the page (not body),
+   so body's overflow-x never clipped them; and iOS lets you scroll toward
+   the closed drawer parked off-screen to the right.
+   -------------------------------------------------------------------------- */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@supports (overflow: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
+.ambient-glow {
+  max-width: 90vw;
+  max-height: 90vw;
+}
+
+.mobile-drawer {
+  visibility: hidden;
+  transition: transform 0.3s var(--ease-out), visibility 0s linear 0.3s;
+}
+
+.mobile-drawer.open {
+  visibility: visible;
+  transition: transform 0.3s var(--ease-out), visibility 0s;
+}
